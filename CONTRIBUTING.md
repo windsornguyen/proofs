@@ -1,6 +1,11 @@
 # Contributing
 
-Thanks for helping formalize computational complexity theory in Lean.
+This is my research repository. You're welcome to reuse the code under the
+[Apache 2.0 license](LICENSE) without contributing your changes back.
+
+If you'd like to contribute, I particularly welcome smaller proofs, corrections
+to definitions, and examples of how you use the libraries. For an early idea,
+[open a discussion](https://github.com/windsornguyen/proofs/discussions).
 
 ## Before You Start
 
@@ -20,14 +25,28 @@ Install the Lean toolchain selected by `lean-toolchain`, then run:
 lake exe cache get
 lake build --wfail
 lake lint
+lake env lean -DwarningAsError=true Tests/Imports.lean
 ```
+
+Use [remote checks](docs/remote-checks.md) to run the same checks on a Linux worker.
+
+## Where a proof belongs
+
+Choose the collection that best matches the subject. For example,
+`BinaryEncodings` develops the general pairing operation and `ComplexityTheory`
+uses it to encode proofs. Import the smallest module you need.
+
+For a new subject, give the collection its own directory, root module, and
+`lean_lib` entry. Include it in the default build and linter targets, document
+its imports, and check public names in `Tests/Imports.lean`. Keep dependencies
+between collections acyclic.
 
 ## Proof Contributions
 
 - Reuse Mathlib definitions and theorems when they fit.
 - State assumptions explicitly and keep definitions as general as useful.
 - Do not use `sorry` or introduce axioms to discharge proof obligations.
-- Add new public modules to `ComplexityTheory.lean`.
+- Export new public modules from the library’s root, such as `ComplexityTheory.lean`.
 - Include documentation and examples when introducing public definitions.
 
 Follow established Lean and Mathlib naming and style conventions. Prefer clear

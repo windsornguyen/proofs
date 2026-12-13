@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Foundations.FormulaPadding
+public import ComplexityTheory.Foundations.FormulaPadding
 
 /-!
 # Semantic tautology proof systems
@@ -17,6 +18,8 @@ This module isolates the surjection and proof-length layer. It deliberately
 does not claim polynomial-time computability; a later machine model will add
 that independent requirement to obtain a Cook-Reckhow system.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

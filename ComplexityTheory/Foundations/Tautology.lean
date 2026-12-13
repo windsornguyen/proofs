@@ -3,9 +3,10 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Foundations.FormulaEncoding
-import ComplexityTheory.Foundations.DecisionProblem
+public import ComplexityTheory.Foundations.FormulaEncoding
+public import ComplexityTheory.Foundations.DecisionProblem
 
 /-!
 # The propositional tautology language
@@ -15,6 +16,8 @@ web draft, Example 2.23, p. 57 (PDF p. 73), define `TAUTOLOGY` as the Boolean
 formulas satisfied by every assignment. Here the language contains their exact
 canonical binary encodings, so malformed strings are not instances.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

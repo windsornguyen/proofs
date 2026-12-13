@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.ProofComplexity.ProofSystem
+public import ComplexityTheory.ProofComplexity.ProofSystem
 
 /-!
 # Boolean tautology verifiers and tagged normalization
@@ -15,6 +16,8 @@ total proof maps. Their discussion on p. 39 (PDF p. 5) maps malformed proofs to
 a fixed tautology. This module gives a Boolean-valued relational view and that
 normalization, without claiming code generation or a polynomial runtime.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

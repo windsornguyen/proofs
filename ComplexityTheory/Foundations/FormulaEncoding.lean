@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Foundations.FormulaEncoding.Stream
+public import ComplexityTheory.Foundations.FormulaEncoding.Stream
 
 /-!
 # Canonical binary encoding of Boolean formulas
@@ -13,6 +14,8 @@ A formula is serialized as a self-delimiting token count followed by its
 postfix tokens. The count frames the stream, stack reconstruction validates its
 shape, and exact decoding rejects every trailing bit.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

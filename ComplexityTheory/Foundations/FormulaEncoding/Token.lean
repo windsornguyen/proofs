@@ -3,9 +3,10 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Foundations.BooleanFormula
-import ComplexityTheory.Foundations.NatEncoding
+public import ComplexityTheory.Foundations.BooleanFormula
+public import ComplexityTheory.Foundations.NatEncoding
 
 /-!
 # Boolean-formula encoding tokens
@@ -14,6 +15,8 @@ Six three-bit tags represent the nodes of a Boolean formula in a postfix
 stream. Variable tokens carry a self-delimiting natural-number index; the two
 unused tags are rejected so later formats can assign them deliberately.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

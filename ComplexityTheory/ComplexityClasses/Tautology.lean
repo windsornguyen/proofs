@@ -3,9 +3,10 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.ComplexityClasses.P
-import ComplexityTheory.Foundations.Tautology
+public import ComplexityTheory.ComplexityClasses.P
+public import ComplexityTheory.Foundations.Tautology
 
 /-!
 # Polynomial-time deciders for tautology
@@ -14,6 +15,8 @@ This module connects the canonical binary tautology language to semantic
 formula decisions. It deliberately preserves the distinction between the
 source machine certificate and the projected semantic decider.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

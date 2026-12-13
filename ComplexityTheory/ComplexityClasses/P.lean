@@ -3,9 +3,10 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Computability.PolyTime
-import ComplexityTheory.Foundations.DecisionProblem
+public import ComplexityTheory.Computability.PolyTime
+public import ComplexityTheory.Foundations.DecisionProblem
 
 /-!
 # Deterministic polynomial time
@@ -15,6 +16,8 @@ web draft, Definitions 1.19-1.20, p. 27 (PDF p. 43), define `DTIME` and the
 class `P`. This module uses Mathlib's certified finite multitape Turing machines
 and polynomial clocks to state the binary-language version directly.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.Asymptotics.Defs
 
 /-!
 # Asymptotic notation
@@ -13,6 +14,8 @@ The Big-O convention from Arora and Barak, *Computational Complexity: A Modern
 Approach*, January 2007 web draft, Definition 1.2, p. 14 (PDF p. 30), expressed
 using Mathlib's canonical filter-based asymptotic relation.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

@@ -1,26 +1,28 @@
-import ComplexityTheory.Foundations.Asymptotics
-import ComplexityTheory.Foundations.BinaryString
-import ComplexityTheory.Foundations.NatEncoding
-import ComplexityTheory.Foundations.BooleanFormula
-import ComplexityTheory.Foundations.FormulaEncoding
-import ComplexityTheory.Foundations.Tautology
-import ComplexityTheory.Foundations.FormulaRestriction
-import ComplexityTheory.Foundations.FormulaPadding
-import ComplexityTheory.Foundations.DecisionProblem
-import ComplexityTheory.Computability.PolyTime
-import ComplexityTheory.Computability.ConditionalIdentity
-import ComplexityTheory.Computability.ConditionalIdentity.Copy
-import ComplexityTheory.Computability.ConditionalIdentity.Simulation
-import ComplexityTheory.Computability.ConditionalIdentity.Output
-import ComplexityTheory.ComplexityClasses.P
-import ComplexityTheory.ComplexityClasses.Tautology
-import ComplexityTheory.ProofComplexity.ProofSystem
-import ComplexityTheory.ProofComplexity.Verifier
-import ComplexityTheory.ProofComplexity.LowerBound
-import ComplexityTheory.ProofComplexity.Simulation
-import ComplexityTheory.ProofComplexity.CookReckhow
-import ComplexityTheory.ProofComplexity.Jump
-import ComplexityTheory.ProofComplexity.DeciderSystem
+module
+
+public import ComplexityTheory.Foundations.Asymptotics
+public import ComplexityTheory.Foundations.BinaryString
+public import ComplexityTheory.Foundations.NatEncoding
+public import ComplexityTheory.Foundations.BooleanFormula
+public import ComplexityTheory.Foundations.FormulaEncoding
+public import ComplexityTheory.Foundations.Tautology
+public import ComplexityTheory.Foundations.FormulaRestriction
+public import ComplexityTheory.Foundations.FormulaPadding
+public import ComplexityTheory.Foundations.DecisionProblem
+public import ComplexityTheory.Computability.PolyTime
+public import ComplexityTheory.Computability.ConditionalIdentity
+public import ComplexityTheory.Computability.ConditionalIdentity.Copy
+public import ComplexityTheory.Computability.ConditionalIdentity.Simulation
+public import ComplexityTheory.Computability.ConditionalIdentity.Output
+public import ComplexityTheory.ComplexityClasses.P
+public import ComplexityTheory.ComplexityClasses.Tautology
+public import ComplexityTheory.ProofComplexity.ProofSystem
+public import ComplexityTheory.ProofComplexity.Verifier
+public import ComplexityTheory.ProofComplexity.LowerBound
+public import ComplexityTheory.ProofComplexity.Simulation
+public import ComplexityTheory.ProofComplexity.CookReckhow
+public import ComplexityTheory.ProofComplexity.Jump
+public import ComplexityTheory.ProofComplexity.DeciderSystem
 
 /-!
 # ComplexityTheory

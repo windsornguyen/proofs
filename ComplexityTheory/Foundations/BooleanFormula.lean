@@ -3,9 +3,10 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import Mathlib.Data.Finset.Insert
-import Mathlib.Data.Finset.Lattice.Basic
+public import Mathlib.Data.Finset.Insert
+public import Mathlib.Data.Finset.Lattice.Basic
 
 /-!
 # Boolean formulas
@@ -14,6 +15,8 @@ Tree syntax and semantics for Boolean formulas. Formula size counts tree nodes,
 so repeated subformulas are counted repeatedly rather than shared as in a
 Boolean circuit.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

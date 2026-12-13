@@ -3,11 +3,12 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Foundations.BinaryString
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Computability.Language
-import Mathlib.Data.Set.BoolIndicator
+public import ComplexityTheory.Foundations.BinaryString
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Computability.Language
+public import Mathlib.Data.Set.BoolIndicator
 
 /-!
 # Decision problems and languages
@@ -16,6 +17,8 @@ The identification of Boolean functions with languages from Arora and Barak,
 *Computational Complexity: A Modern Approach*, January 2007 web draft,
 Section 1.1.2, p. 13 (PDF p. 29), together with its independent-set example.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

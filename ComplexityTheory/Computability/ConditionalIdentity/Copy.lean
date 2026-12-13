@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Computability.ConditionalIdentity
+public import ComplexityTheory.Computability.ConditionalIdentity
 
 /-!
 # Input-copying phase for conditional identity
@@ -14,7 +15,7 @@ temporary stack, then restores the source input while producing an external
 Boolean backup. This module names the phase configurations used to state the
 exact single-step transition equations.
 
-Mathlib contributors, *Mathlib*, 2026, v4.32.1,
+Mathlib contributors, *Mathlib*, 2026, v4.36.0,
 `Mathlib.Computability.TuringMachine.Computable`, definition `Turing.initList`,
 supplies the canonical source-machine input configuration specialized below.
 The same version's `Mathlib.Computability.StateTransition`, structure
@@ -22,6 +23,8 @@ The same version's `Mathlib.Computability.StateTransition`, structure
 the bounded-evaluation relation and composition operation used by the phase
 proof.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 
