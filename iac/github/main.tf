@@ -1,5 +1,5 @@
 locals {
-  repository = "ComplexityTheory"
+  repository = "proofs"
 }
 
 provider "github" {

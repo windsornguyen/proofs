@@ -1,7 +1,7 @@
-site_name: ComplexityTheory
+site_name: proofs
 site_description: A formalization of computational complexity theory in Lean.
-site_url: https://windsornguyen.github.io/ComplexityTheory/
-repo_url: https://github.com/windsornguyen/ComplexityTheory
+site_url: https://windsornguyen.github.io/proofs/
+repo_url: https://github.com/windsornguyen/proofs
 
 theme:
   name: material
