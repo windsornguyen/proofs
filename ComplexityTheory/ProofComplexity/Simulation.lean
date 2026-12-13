@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.ProofComplexity.LowerBound
+public import ComplexityTheory.ProofComplexity.LowerBound
 
 /-!
 # Semantic kernels for proof-system simulation
@@ -20,6 +21,8 @@ Lean already provides identity functions and function composition. The
 those generic operations into the project-specific translation structure by
 supplying the required output-preservation proofs.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

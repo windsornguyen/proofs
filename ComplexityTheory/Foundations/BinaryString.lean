@@ -3,11 +3,12 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import Mathlib.Computability.Encoding
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.List.OfFn
-import Mathlib.Tactic.Order
+public import Mathlib.Computability.Encoding
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Order
 
 /-!
 # Binary strings and encodings
@@ -16,6 +17,8 @@ The string and pair conventions from Arora and Barak, *Computational
 Complexity: A Modern Approach*, January 2007 web draft, Section 1.1.1,
 pp. 12-13 (PDF pp. 28-29), made explicit as decodable Lean functions.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

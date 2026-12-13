@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Foundations.FormulaEncoding.Token
+public import ComplexityTheory.Foundations.FormulaEncoding.Token
 
 /-!
 # Postfix Boolean-formula streams
@@ -13,6 +14,8 @@ Boolean formulas compile to a flat postfix token stream. A small stack machine
 reconstructs the tree without a recursive bit-level parser, and the stream has
 exactly one token for every formula node.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

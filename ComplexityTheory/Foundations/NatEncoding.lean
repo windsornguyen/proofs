@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Foundations.BinaryString
+public import ComplexityTheory.Foundations.BinaryString
 
 /-!
 # Self-delimiting natural-number encoding
@@ -13,6 +14,8 @@ A terminated-unary prefix code for natural numbers. It extends Mathlib's unary
 encoding with one false terminator, allowing a decoder to recover one number
 and leave the remaining bits untouched.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

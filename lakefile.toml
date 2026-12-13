@@ -1,8 +1,8 @@
-name = "complexitytheory"
+name = "proofs"
 version = "0.0.2"
 description = "A formalization of computational complexity theory in Lean"
 keywords = ["complexity-theory", "formal-verification", "math"]
-homepage = "https://github.com/windsornguyen/ComplexityTheory"
+homepage = "https://github.com/windsornguyen/proofs"
 license = "Apache-2.0"
 licenseFiles = ["LICENSE"]
 readmeFile = "README"
@@ -19,7 +19,7 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.32.1"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "ComplexityTheory"

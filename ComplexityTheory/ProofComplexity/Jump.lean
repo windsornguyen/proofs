@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.ProofComplexity.CookReckhow
+public import ComplexityTheory.ProofComplexity.CookReckhow
 
 /-!
 # Jump operators for proof systems
@@ -14,6 +15,8 @@ simulate. This module separates length simulation from p-simulation and does
 not yet call either operator recursive; recursiveness requires a later encoding
 of machines and proof systems.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

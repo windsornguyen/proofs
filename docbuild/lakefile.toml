@@ -6,8 +6,8 @@ packagesDir = "../.lake/packages"
 [[require]]
 name = "doc-gen4"
 scope = "leanprover"
-rev = "v4.32.1"
+rev = "v4.36.0"
 
 [[require]]
-name = "complexitytheory"
+name = "proofs"
 path = "../"

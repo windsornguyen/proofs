@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Foundations.FormulaEncoding
+public import ComplexityTheory.Foundations.FormulaEncoding
 
 /-!
 # Prefix restrictions of Boolean formulas
@@ -13,6 +14,8 @@ A binary prefix fixes variables `x_0, ..., x_(k-1)` while leaving every later
 variable free. Restriction preserves evaluation under the corresponding
 assignment and never enlarges the canonical binary representation.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

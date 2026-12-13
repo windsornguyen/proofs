@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Foundations.FormulaRestriction
+public import ComplexityTheory.Foundations.FormulaRestriction
 
 /-!
 # Fixed-width Boolean-formula codes
@@ -13,6 +14,8 @@ A canonical formula code can be extended to any larger width with false bits.
 The formula's self-delimiting prefix identifies the payload, while the decoder
 rejects every padding suffix containing a true bit.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 
