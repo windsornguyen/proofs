@@ -1,23 +1,22 @@
 # proofs
 
-This is where I work through mathematical questions in Lean. My current focus
-is computational complexity, particularly how the length of a proof relates
-to the work it takes to check it.
+I use this repository to explore questions that interest me across mathematics
+and theoretical computer science. I organize the Lean code by subject so
+you can use a single collection in your own work.
 
-You're welcome to use, adapt, and share the code in your own projects under
-the [Apache 2.0 license](LICENSE).
+You're welcome to use, adapt, and share the code under the
+[Apache 2.0 license](LICENSE).
 
-## Libraries
+## Collections
 
-The Lake package `proofs` contains two libraries built on
-[Mathlib](https://github.com/leanprover-community/mathlib4).
-
-- [`Proofs`](Proofs.lean) provides reusable [binary encodings](Proofs/Encoding.lean)
-  and [asymptotic bounds](Proofs/Asymptotics.lean). It builds independently.
-- [`ComplexityTheory`](ComplexityTheory.lean) uses those foundations to study
+- [`BinaryEncodings`](BinaryEncodings.lean) covers bit strings, pairs,
+  self-delimiting natural numbers, and fixed-width padding.
+- [`ComplexityTheory`](ComplexityTheory.lean) covers [asymptotic bounds](ComplexityTheory/Foundations/Asymptotics.lean),
   [Boolean formulas](ComplexityTheory/Foundations), [machines](ComplexityTheory/Computability),
   [complexity classes](ComplexityTheory/ComplexityClasses), and
   [proof systems](ComplexityTheory/ProofComplexity).
+
+The Lake package is `proofs`. Import the collection you want by name.
 
 ## Reuse a proof
 
@@ -26,9 +25,9 @@ You can import just the definitions and lemmas you need. For example,
 The library proves that the decoder always recovers both inputs.
 
 ```lean
-import Proofs.Encoding
+import BinaryEncodings
 
-open Proofs
+open BinaryEncodings
 
 example (x y : BitString) : BitString.unpair? (BitString.pair x y) = some (x, y) :=
   BitString.unpair?_pair x y
@@ -48,8 +47,9 @@ lake build --wfail
 lake lint
 ```
 
-Use `lake build Proofs` to build just the shared library. You can also
-[run Lake over SSH](docs/remote-checks.md).
+To build a single collection and its dependencies, run
+`lake build BinaryEncodings` or `lake build ComplexityTheory`.
+You can also [run Lake over SSH](docs/remote-checks.md).
 
 [Questions and ideas](https://github.com/windsornguyen/proofs/discussions)
 and [contributions](CONTRIBUTING.md) are welcome.

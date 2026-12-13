@@ -6,7 +6,7 @@ Authors: Windsor Nguyen
 module
 
 public import ComplexityTheory.Foundations.FormulaRestriction
-public import Proofs.Encoding.Padding
+public import BinaryEncodings.Padding
 
 /-!
 # Fixed-width Boolean-formula codes
@@ -21,7 +21,8 @@ rejects every padding suffix containing a true bit.
 namespace ComplexityTheory
 
 namespace BitString
-export Proofs.BitString (toFixed ofFn_toFixed zeroPadList length_zeroPadList zeroPad ofFn_zeroPad)
+export BinaryEncodings.BitString (toFixed ofFn_toFixed zeroPadList length_zeroPadList
+  zeroPad ofFn_zeroPad)
 end BitString
 
 namespace BooleanFormulaCode

@@ -55,7 +55,7 @@ provenance readable as the library grows.
 - Prefer proofs whose intermediate names expose the argument over compressed
   tactic scripts. Proof brevity is useful only while the proof remains clear.
 - Keep modules focused and add every public module to its library root,
-  such as `Proofs.lean` or `ComplexityTheory.lean`.
+  such as `BinaryEncodings.lean` or `ComplexityTheory.lean`.
 - Keep files below 500 lines and pull requests below 200 changed lines when
   practical. Use stacked pull requests for dependent layers.
 

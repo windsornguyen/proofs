@@ -5,7 +5,7 @@ Authors: Windsor Nguyen
 -/
 module
 
-public import Proofs.Encoding.BinaryString
+public import BinaryEncodings.BinaryString
 
 /-!
 # Fixed-width binary strings
@@ -16,7 +16,7 @@ to a specified width using false bits, with an explicit proof of fit.
 
 @[expose] public section
 
-namespace Proofs
+namespace BinaryEncodings
 
 namespace BitString
 
@@ -57,4 +57,4 @@ def zeroPad (width : Nat) (bits : BitString) (hFits : bits.length ≤ width) :
 
 end BitString
 
-end Proofs
+end BinaryEncodings

@@ -5,8 +5,8 @@ Authors: Windsor Nguyen
 -/
 module
 
-public import Proofs.Encoding.BinaryString
-public import Proofs.Encoding.Nat
-public import Proofs.Encoding.Padding
+public import BinaryEncodings.BinaryString
+public import BinaryEncodings.Nat
+public import BinaryEncodings.Padding
 
 /-! # Binary encodings, products, natural numbers and fixed-width padding -/

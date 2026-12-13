@@ -5,7 +5,7 @@ Authors: Windsor Nguyen
 -/
 module
 
-public import Proofs.Encoding.BinaryString
+public import BinaryEncodings.BinaryString
 
 /-!
 # Self-delimiting natural-number encoding
@@ -17,7 +17,7 @@ and leave the remaining bits untouched.
 
 @[expose] public section
 
-namespace Proofs
+namespace BinaryEncodings
 
 namespace NatPrefixCode
 
@@ -143,4 +143,4 @@ theorem encode_injective : Function.Injective encode :=
 
 end NatPrefixCode
 
-end Proofs
+end BinaryEncodings

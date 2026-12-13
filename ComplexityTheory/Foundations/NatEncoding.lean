@@ -6,15 +6,16 @@ Authors: Windsor Nguyen
 module
 
 public import ComplexityTheory.Foundations.BinaryString
-public import Proofs.Encoding.Nat
+public import BinaryEncodings.Nat
 
 /-! # Compatibility names for the self-delimiting natural-number code -/
 
 public section
 namespace ComplexityTheory.NatPrefixCode
 
-export Proofs.NatPrefixCode (encode decodePrefix? decode? length_encode decodePrefix?_encode_append
-  eq_encode_append_of_decodePrefix?_eq_some decode?_encode decode?_encode_append_eq_none
+export BinaryEncodings.NatPrefixCode (encode decodePrefix? decode? length_encode
+  decodePrefix?_encode_append eq_encode_append_of_decodePrefix?_eq_some decode?_encode
+  decode?_encode_append_eq_none
   decodePrefix?_unaryEncodeNat encoding encode_injective)
 
 end ComplexityTheory.NatPrefixCode

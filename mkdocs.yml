@@ -1,5 +1,5 @@
 site_name: proofs
-site_description: Mathematical research and reusable Lean libraries by Windsor Nguyen.
+site_description: Lean formalizations across mathematics and theoretical computer science.
 site_url: https://windsornguyen.github.io/proofs/
 repo_url: https://github.com/windsornguyen/proofs
 
@@ -14,9 +14,9 @@ plugins:
   - llmstxt:
       full_output: llms-full.txt
       markdown_description: |
-        Windsor Nguyen’s mathematical research in Lean 4. Proofs provides
-        reusable encodings and asymptotic bounds. ComplexityTheory develops
-        computational complexity using those foundations.
+        Windsor Nguyen’s mathematical research in Lean 4, organized by
+        subject. Import BinaryEncodings or ComplexityTheory from the
+        proofs package.
       sections:
         Guide:
           - index.md

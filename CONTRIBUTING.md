@@ -32,10 +32,14 @@ Use [remote checks](docs/remote-checks.md) to run the same checks on a Linux wor
 
 ## Where a proof belongs
 
-Keep definitions in the topic that uses them until there is a concrete reason
-to share them. The `Proofs` library depends on Mathlib and must build without
-`ComplexityTheory`. A topic may import individual shared modules. Test public
-imports and compatibility in `Tests/Imports.lean`.
+Choose the collection that best matches the subject. For example,
+`BinaryEncodings` develops the general pairing operation and `ComplexityTheory`
+uses it to encode proofs. Import the smallest module you need.
+
+For a new subject, give the collection its own directory, root module, and
+`lean_lib` entry. Include it in the default build and linter targets, document
+its imports, and check public names in `Tests/Imports.lean`. Keep dependencies
+between collections acyclic.
 
 ## Proof Contributions
 

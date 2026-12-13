@@ -1,6 +1,6 @@
 # Run Lake over SSH
 
-You can build and lint both libraries without installing Lean on your laptop.
+You can build and lint all collections without installing Lean on your laptop.
 Use a trusted x86-64 Linux host with Bash, Python 3.11 or later, Git, curl,
 tar, zstd and a C toolchain. Replace `my-builder` with your SSH host.
 
@@ -13,7 +13,7 @@ new files that Git does not ignore, along with the Lake configuration, pins
 and worker script. Only send trusted code to a trusted machine.
 
 The worker verifies the pinned Lean download and fetches the required Mathlib
-artifacts. Lake builds both libraries, runs the linter and checks the import
+artifacts. Lake builds all collections, runs the linter and checks the import
 examples in `Tests/Imports.lean`. The temporary checkout is removed on exit.
 
 ## Reuse dependencies

@@ -1,14 +1,14 @@
 name = "proofs"
 version = "0.0.2"
-description = "Mathematical research and reusable Lean libraries by Windsor Nguyen"
-keywords = ["complexity-theory", "formal-verification", "math"]
+description = "Lean formalizations across mathematics and theoretical computer science"
+keywords = ["math", "theoretical-computer-science", "formal-verification"]
 homepage = "https://github.com/windsornguyen/proofs"
 license = "Apache-2.0"
 licenseFiles = ["LICENSE"]
 readmeFile = "README.md"
-defaultTargets = ["Proofs", "ComplexityTheory"]
+defaultTargets = ["BinaryEncodings", "ComplexityTheory"]
 lintDriver = "batteries/runLinter"
-lintDriverArgs = ["Proofs", "ComplexityTheory"]
+lintDriverArgs = ["BinaryEncodings", "ComplexityTheory"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -22,7 +22,7 @@ scope = "leanprover-community"
 rev = "v4.36.0"
 
 [[lean_lib]]
-name = "Proofs"
+name = "BinaryEncodings"
 
 [[lean_lib]]
 name = "ComplexityTheory"

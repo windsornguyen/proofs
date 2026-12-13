@@ -20,7 +20,7 @@ pp. 12-13 (PDF pp. 28-29), made explicit as decodable Lean functions.
 
 @[expose] public section
 
-namespace Proofs
+namespace BinaryEncodings
 
 /-- A finite binary string, corresponding to `{0, 1}*`, and the library's basic input format. -/
 abbrev BitString := List Bool
@@ -187,4 +187,4 @@ def prod {α β : Type*} (ea : BinaryEncoding α) (eb : BinaryEncoding β) :
 
 end BinaryEncoding
 
-end Proofs
+end BinaryEncodings

@@ -1,8 +1,13 @@
 # proofs
 
-I keep my mathematical research here. The [`Proofs` library](https://windsornguyen.github.io/proofs/api/Proofs.html)
-contains reusable definitions and theorems. [`ComplexityTheory`](https://windsornguyen.github.io/proofs/api/ComplexityTheory.html)
-applies them to computational complexity.
+I collect proofs and formalizations here as I explore different areas of
+mathematics and theoretical computer science. Each collection has its own
+Lean import and Lake build target.
+
+- [BinaryEncodings](https://windsornguyen.github.io/proofs/api/BinaryEncodings.html)
+  develops encodings for bit strings, pairs, and numbers.
+- [ComplexityTheory](https://windsornguyen.github.io/proofs/api/ComplexityTheory.html)
+  studies computation, resource bounds, and proof systems.
 
 ## Use in your project
 
@@ -21,14 +26,15 @@ the exact revision. Names and interfaces may change as the research develops.
 
 ## Choose an import
 
-Use `import Proofs` for all the shared foundations, or choose a narrower
-module. For example, the pair encoding doubles each bit of its first input
-and inserts a two-bit delimiter. This gives an exact size bound.
+Use `proofs` as the Lake dependency name. In Lean, import a collection
+such as `BinaryEncodings` or a single module within it. For example, the
+pair encoding doubles each bit of its first input and inserts a two-bit
+delimiter. This gives an exact size bound.
 
 ```lean
-import Proofs.Encoding.BinaryString
+import BinaryEncodings.BinaryString
 
-open Proofs
+open BinaryEncodings
 
 example (x y : BitString) : (BitString.pair x y).length = 2 * x.length + 2 + y.length :=
   BitString.length_pair x y
@@ -37,7 +43,7 @@ example (x y : BitString) : (BitString.pair x y).length = 2 * x.length + 2 + y.l
 Save the example as `Example.lean` and check it with Lake.
 
 ```sh
-lake build Proofs.Encoding.BinaryString
+lake build BinaryEncodings.BinaryString
 lake env lean Example.lean
 ```
 
@@ -54,9 +60,8 @@ example (φ : BooleanFormula) :
   BooleanFormulaCode.decode?_encode φ
 ```
 
-The original `ComplexityTheory.Foundations` import paths for binary strings,
-natural numbers and asymptotic bounds remain available. New code that only
-needs those results can import `Proofs.Encoding` or `Proofs.Asymptotics` directly.
+Existing imports under `ComplexityTheory.Foundations` still work. For code
+that only needs encodings, `import BinaryEncodings` is sufficient.
 
 ## Reuse and collaboration
 
