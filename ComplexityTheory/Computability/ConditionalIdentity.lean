@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Computability.PolyTime
+public import ComplexityTheory.Computability.PolyTime
 
 /-!
 # Conditional identity machines
@@ -28,13 +29,11 @@ Every `bufferedInput.getD` occurs inside the branch guarded by
 the branch semantics make the supplied default unreachable; the phase
 transition theorems verify that invariant.
 
-Mathlib contributors, *Mathlib*, 2026, v4.32.1,
-`Mathlib.Computability.TuringMachine.Computable`, records generic polynomial-
-time TM2 composition only as a `proof_wanted` introduced by
-leanprover-community/mathlib4#7172. Conditional identity additionally needs the
-original input after the decider halts, so ordinary function composition would
-not establish the construction defined here.
+Conditional identity needs the original input after the decider halts.
+Ordinary function composition alone would discard that input.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 
@@ -157,7 +156,7 @@ Transfer control to another wrapper label without changing machine data. This
 single combinator keeps Mathlib's low-level `goto` constructor out of the phase
 definitions below.
 -/
-private abbrev continueAt {source : Turing.FinTM2} (label : Label source) :
+abbrev continueAt {source : Turing.FinTM2} (label : Label source) :
     Turing.TM2.Stmt (Alphabet source) (Label source) (State source) :=
   .goto fun _ => label
 

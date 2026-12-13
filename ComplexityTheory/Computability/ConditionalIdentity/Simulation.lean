@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Computability.ConditionalIdentity.Copy
+public import ComplexityTheory.Computability.ConditionalIdentity.Copy
 
 /-!
 # Source-machine simulation for conditional identity
@@ -14,7 +15,7 @@ without changing its source stacks or state semantics. Source halting becomes
 the wrapper's decision-reading phase, which chooses either the saved input or
 the declared rejection output.
 
-Mathlib contributors, *Mathlib*, 2026, v4.32.1,
+Mathlib contributors, *Mathlib*, 2026, v4.36.0,
 `Mathlib.Computability.TuringMachine.StackTuringMachine`, definitions
 `Turing.TM2.stepAux` and `Turing.TM2.step`, and
 `Mathlib.Computability.TuringMachine.Computable`, definition
@@ -23,6 +24,8 @@ The same version's `Mathlib.Computability.StateTransition`, structure
 `StateTransition.EvalsToInTime` and definition `EvalsToInTime.trans`, supplies
 the bounded-evaluation relation and composition operation used here.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

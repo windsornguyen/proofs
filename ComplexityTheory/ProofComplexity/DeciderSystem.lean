@@ -3,9 +3,10 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Foundations.Tautology
-import ComplexityTheory.ProofComplexity.Jump
+public import ComplexityTheory.Foundations.Tautology
+public import ComplexityTheory.ProofComplexity.Jump
 
 /-!
 # The canonical proof system induced by a tautology decider
@@ -16,6 +17,8 @@ that a polynomial-time TAUT decider yields a linearly bounded p-optimal proof
 system. This module certifies translations into that system as polynomial-time;
 it does not yet certify the induced system's proof map as polynomial-time.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

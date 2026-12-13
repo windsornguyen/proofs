@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.ProofComplexity.Verifier
+public import ComplexityTheory.ProofComplexity.Verifier
 
 /-!
 # Elementary proof lower bounds
@@ -14,6 +15,8 @@ project's proof audit. A semantic biconditional between tautologicity and the
 absence of short proofs does not create self-reference; soundness reduces it to
 the conjunction of those two properties.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

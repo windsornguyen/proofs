@@ -3,9 +3,10 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Computability.PolyTime
-import ComplexityTheory.ProofComplexity.Simulation
+public import ComplexityTheory.Computability.PolyTime
+public import ComplexityTheory.ProofComplexity.Simulation
 
 /-!
 # Cook-Reckhow proof systems
@@ -18,6 +19,8 @@ This module reuses Mathlib's `Turing.TM2ComputableInPolyTime` certificate,
 which bundles a finite multitape machine, a polynomial clock, and a proof that
 the machine computes the declared function within that clock.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 

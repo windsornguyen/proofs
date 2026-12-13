@@ -3,8 +3,9 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Computability.ConditionalIdentity.Simulation
+public import ComplexityTheory.Computability.ConditionalIdentity.Simulation
 
 /-!
 # Output selection for conditional identity
@@ -13,7 +14,7 @@ After the source decider halts, the wrapper returns the saved input when the
 decision bit is true. When it is false, the wrapper clears the saved input and
 writes the declared rejection output.
 
-Mathlib contributors, *Mathlib*, 2026, v4.32.1,
+Mathlib contributors, *Mathlib*, 2026, v4.36.0,
 `Mathlib.Computability.TuringMachine.Computable`, definitions
 `Turing.haltList` and `Turing.FinTM2.step`, and
 `Mathlib.Computability.TuringMachine.StackTuringMachine`, definitions
@@ -23,6 +24,8 @@ The same version's `Mathlib.Computability.StateTransition`, structure
 `StateTransition.EvalsToInTime` and definition `EvalsToInTime.trans`, supplies
 the bounded-evaluation relation and composition operation used here.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 
@@ -93,7 +96,7 @@ theorem wrapperStacks_haltList
         simp [Turing.haltList, machine]
       · simp [Turing.haltList, machine, h]
   | temporary => simp [wrapperStacks, Turing.haltList, machine]
-  | backup => simp [wrapperStacks, Turing.haltList, machine]
+  | backup => rfl
 
 /-- Configuration while deleting the rejected input copy. -/
 def clearingConfiguration
@@ -183,7 +186,7 @@ theorem step_clearingConfiguration_nil
   simp only [Turing.TM2.step, Turing.TM2.stepAux, program,
     clearBackupStatement, clearingConfiguration]
   simp only [wrapperStacks_backup, List.head?, List.tail]
-  simp only [Option.isSome_none, update_backup_wrapperStacks, cond_false]
+  simp only [Option.isSome_none, update_backup_wrapperStacks, Bool.cond_false]
   -- Reverse before pushing so the LIFO backup stack exposes the declared order.
   rw [stepAux_pushReversedBits]
   simp [resetAndHalt, initialState, Turing.haltList]

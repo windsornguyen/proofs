@@ -1,5 +1,5 @@
 locals {
-  repository = "ComplexityTheory"
+  repository = "proofs"
 }
 
 provider "github" {
@@ -8,7 +8,7 @@ provider "github" {
 
 resource "github_repository" "this" {
   name        = local.repository
-  description = "A formalization of computational complexity theory in Lean"
+  description = "Understanding the universe better, one proof at a time."
   visibility  = "public"
 
   has_discussions = true

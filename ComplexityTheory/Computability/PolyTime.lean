@@ -3,27 +3,26 @@ Copyright (c) 2026 Windsor Nguyen and contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Windsor Nguyen
 -/
+module
 
-import ComplexityTheory.Foundations.BinaryString
-import Mathlib.Computability.TuringMachine.Computable
+public import ComplexityTheory.Foundations.BinaryString
+public import Mathlib.Computability.TuringMachine.Computable
 
 /-!
 # Polynomial-time computation certificates
 
-Mathlib contributors, *Mathlib*, 2026, v4.32.1,
+Mathlib contributors, *Mathlib*, 2026, v4.36.0,
 `Turing.TM2ComputableInPolyTime` in
 `Mathlib.Computability.TuringMachine.Computable`, defines the finite multitape
 machine and polynomial-clock certificate reused here.
-
-In that version, generic polynomial-time TM2 composition is recorded only as
-a `proof_wanted`, introduced by leanprover-community/mathlib4#7172. The
-transport below neither assumes nor replaces that missing construction.
 
 This module names the Mathlib TM2 certificate used throughout
 ComplexityTheory and provides representation-preserving transport. Transport
 does not compose or modify machines: it reuses one execution certificate when
 the old and new semantic functions have identical encoded inputs and outputs.
 -/
+
+@[expose] public section
 
 namespace ComplexityTheory
 
