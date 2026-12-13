@@ -1,6 +1,11 @@
 # Contributing
 
-Thanks for helping formalize computational complexity theory in Lean.
+This is my research repository. You're welcome to reuse the code under the
+[Apache 2.0 license](LICENSE) without contributing your changes back.
+
+If you'd like to contribute, I particularly welcome smaller proofs, corrections
+to definitions, and examples of how you use the libraries. For an early idea,
+[open a discussion](https://github.com/windsornguyen/proofs/discussions).
 
 ## Before You Start
 
@@ -27,7 +32,7 @@ lake lint
 - Reuse Mathlib definitions and theorems when they fit.
 - State assumptions explicitly and keep definitions as general as useful.
 - Do not use `sorry` or introduce axioms to discharge proof obligations.
-- Add new public modules to `ComplexityTheory.lean`.
+- Export new public modules from the library’s root, such as `ComplexityTheory.lean`.
 - Include documentation and examples when introducing public definitions.
 
 Follow established Lean and Mathlib naming and style conventions. Prefer clear

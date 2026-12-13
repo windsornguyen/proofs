@@ -1,5 +1,5 @@
 site_name: proofs
-site_description: A formalization of computational complexity theory in Lean.
+site_description: Mathematical research and reusable Lean libraries by Windsor Nguyen.
 site_url: https://windsornguyen.github.io/proofs/
 repo_url: https://github.com/windsornguyen/proofs
 
@@ -14,11 +14,12 @@ plugins:
   - llmstxt:
       full_output: llms-full.txt
       markdown_description: |
-        ComplexityTheory is a Lean 4 library for formalizing computational
-        complexity theory on top of Mathlib.
+        Windsor Nguyen’s mathematical research in Lean 4. The ComplexityTheory
+        library includes reusable definitions and proofs built on Mathlib.
       sections:
         Guide:
           - index.md
+          - remote-checks.md
 
 markdown_extensions:
   - pymdownx.highlight
@@ -28,6 +29,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - Remote checks: remote-checks.md
 
 validation:
   omitted_files: warn

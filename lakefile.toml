@@ -1,11 +1,11 @@
 name = "proofs"
 version = "0.0.2"
-description = "A formalization of computational complexity theory in Lean"
+description = "Mathematical research and reusable Lean libraries by Windsor Nguyen"
 keywords = ["complexity-theory", "formal-verification", "math"]
 homepage = "https://github.com/windsornguyen/proofs"
 license = "Apache-2.0"
 licenseFiles = ["LICENSE"]
-readmeFile = "README"
+readmeFile = "README.md"
 defaultTargets = ["ComplexityTheory"]
 lintDriver = "batteries/runLinter"
 lintDriverArgs = ["ComplexityTheory"]
