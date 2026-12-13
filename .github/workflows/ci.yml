@@ -65,3 +65,5 @@ jobs:
           lint: "true"
           use-github-cache: "true"
           use-mathlib-cache: "true"
+      - name: Check library imports
+        run: lake env lean -DwarningAsError=true Tests/Imports.lean

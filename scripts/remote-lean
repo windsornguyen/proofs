@@ -15,8 +15,8 @@ if [[ -n $cache && ! $cache =~ ^/[A-Za-z0-9/_.-]+$ ]]; then
 fi
 
 git ls-files -z --cached --others --exclude-standard -- \
-    'ComplexityTheory.lean' 'ComplexityTheory/*.lean' lean-toolchain \
-    lakefile.toml lake-manifest.json scripts/lean_bsmr.py |
+    '*.lean' lean-toolchain \
+    lakefile.toml lake-manifest.json scripts/lean_worker.py |
     COPYFILE_DISABLE=1 tar --no-xattrs -czf - --null -T - |
     ssh -T -o BatchMode=yes "$1" "export PROOFS_REMOTE_CACHE='$cache';" '
 set -euo pipefail
@@ -27,5 +27,5 @@ trap "rm -rf -- \"$job\"" EXIT
 mkdir "$job/src"
 cd "$job/src"
 tar -xzf -
-python3 scripts/lean_bsmr.py --worker
+python3 scripts/lean_worker.py
 '

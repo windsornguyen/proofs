@@ -68,6 +68,7 @@ export const ci = workflow({
 						"use-mathlib-cache": "true",
 					},
 				},
+				{ name: "Check library imports", run: "lake env lean -DwarningAsError=true Tests/Imports.lean" },
 			],
 		}),
 	},

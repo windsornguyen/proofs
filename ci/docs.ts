@@ -55,7 +55,7 @@ export const docs = workflow({
 				},
 				{
 					name: "Build Lean API documentation",
-					run: "lake -d docbuild build ComplexityTheory:docs",
+					run: "lake -d docbuild build @proofs:docs",
 				},
 				{ name: "Build guide", run: "python -m mkdocs build --strict -f mkdocs.yml" },
 				{
