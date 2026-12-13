@@ -25,7 +25,17 @@ Install the Lean toolchain selected by `lean-toolchain`, then run:
 lake exe cache get
 lake build --wfail
 lake lint
+lake env lean -DwarningAsError=true Tests/Imports.lean
 ```
+
+Use [remote checks](docs/remote-checks.md) to run the same checks on a Linux worker.
+
+## Where a proof belongs
+
+Keep definitions in the topic that uses them until there is a concrete reason
+to share them. The `Proofs` library depends on Mathlib and must build without
+`ComplexityTheory`. A topic may import individual shared modules. Test public
+imports and compatibility in `Tests/Imports.lean`.
 
 ## Proof Contributions
 

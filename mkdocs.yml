@@ -14,8 +14,9 @@ plugins:
   - llmstxt:
       full_output: llms-full.txt
       markdown_description: |
-        Windsor Nguyen’s mathematical research in Lean 4. The ComplexityTheory
-        library includes reusable definitions and proofs built on Mathlib.
+        Windsor Nguyen’s mathematical research in Lean 4. Proofs provides
+        reusable encodings and asymptotic bounds. ComplexityTheory develops
+        computational complexity using those foundations.
       sections:
         Guide:
           - index.md
@@ -30,6 +31,7 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Remote checks: remote-checks.md
+  - API reference: https://windsornguyen.github.io/proofs/api/
 
 validation:
   omitted_files: warn

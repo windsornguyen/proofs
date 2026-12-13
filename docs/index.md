@@ -1,14 +1,13 @@
 # proofs
 
-I use this repository for mathematical research in Lean 4. The current
-library, `ComplexityTheory`, develops computational complexity on top of
-Mathlib. Its foundational modules can also be used on their own.
+I keep my mathematical research here. The [`Proofs` library](https://windsornguyen.github.io/proofs/api/Proofs.html)
+contains reusable definitions and theorems. [`ComplexityTheory`](https://windsornguyen.github.io/proofs/api/ComplexityTheory.html)
+applies them to computational complexity.
 
 ## Use in your project
 
 Match your project's [Lean toolchain](https://github.com/windsornguyen/proofs/blob/main/lean-toolchain)
-to the revision you want to use. Add the following dependency to
-`lakefile.toml`.
+to the revision you want to use. Add this dependency to `lakefile.toml`.
 
 ```toml
 [[require]]
@@ -18,16 +17,32 @@ rev = "main"
 ```
 
 Run `lake update proofs` and commit your `lake-manifest.json` to record
-the exact revision. This is an active research project, so names and
-interfaces may change.
+the exact revision. Names and interfaces may change as the research develops.
 
-## Try a proof
+## Choose an import
 
-Suppose you're writing a program that stores formulas as bit strings.
-You can use the library's round-trip theorem to show that decoding a
-saved formula recovers the original.
+Use `import Proofs` for all the shared foundations, or choose a narrower
+module. For example, the pair encoding doubles each bit of its first input
+and inserts a two-bit delimiter. This gives an exact size bound.
 
-Save this example as `Example.lean` in your project.
+```lean
+import Proofs.Encoding.BinaryString
+
+open Proofs
+
+example (x y : BitString) : (BitString.pair x y).length = 2 * x.length + 2 + y.length :=
+  BitString.length_pair x y
+```
+
+Save the example as `Example.lean` and check it with Lake.
+
+```sh
+lake build Proofs.Encoding.BinaryString
+lake env lean Example.lean
+```
+
+For the full complexity library, use `import ComplexityTheory`. You can
+also import a single module such as the Boolean formula codec.
 
 ```lean
 import ComplexityTheory.Foundations.FormulaEncoding
@@ -39,16 +54,9 @@ example (φ : BooleanFormula) :
   BooleanFormulaCode.decode?_encode φ
 ```
 
-Build the imported module and check the example.
-
-```sh
-lake build ComplexityTheory.Foundations.FormulaEncoding
-lake env lean Example.lean
-```
-
-Use `import ComplexityTheory` for the full library. The
-[API reference](https://windsornguyen.github.io/proofs/api/) lists the
-definitions and theorems, with links to their proofs.
+The original `ComplexityTheory.Foundations` import paths for binary strings,
+natural numbers and asymptotic bounds remain available. New code that only
+needs those results can import `Proofs.Encoding` or `Proofs.Asymptotics` directly.
 
 ## Reuse and collaboration
 

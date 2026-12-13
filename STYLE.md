@@ -1,6 +1,6 @@
-# ComplexityTheory Style
+# proofs style
 
-These rules govern every human and agent contribution to ComplexityTheory.
+These rules govern every human and agent contribution to this repository.
 They exist to keep mathematical meaning, executable computation, and proof
 provenance readable as the library grows.
 
@@ -54,7 +54,8 @@ provenance readable as the library grows.
 - Use `[simp]` only for canonical reductions with a clear normal form.
 - Prefer proofs whose intermediate names expose the argument over compressed
   tactic scripts. Proof brevity is useful only while the proof remains clear.
-- Keep modules focused and add every public module to `ComplexityTheory.lean`.
+- Keep modules focused and add every public module to its library root,
+  such as `Proofs.lean` or `ComplexityTheory.lean`.
 - Keep files below 500 lines and pull requests below 200 changed lines when
   practical. Use stacked pull requests for dependent layers.
 

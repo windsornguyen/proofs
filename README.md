@@ -4,43 +4,40 @@ This is where I work through mathematical questions in Lean. My current focus
 is computational complexity, particularly how the length of a proof relates
 to the work it takes to check it.
 
-You're welcome to use, adapt, and share the Lean code in your own projects
-under the [Apache 2.0 license](LICENSE).
+You're welcome to use, adapt, and share the code in your own projects under
+the [Apache 2.0 license](LICENSE).
 
-## Using the library
+## Libraries
 
-The Lake package is called `proofs`. Its first library is
-[`ComplexityTheory`](ComplexityTheory.lean), built on [Mathlib](https://github.com/leanprover-community/mathlib4).
-You can import just the part you need.
+The Lake package `proofs` contains two libraries built on
+[Mathlib](https://github.com/leanprover-community/mathlib4).
 
-For example, if two Boolean formulas have the same binary encoding, the
-library lets you conclude that the formulas are identical.
+- [`Proofs`](Proofs.lean) provides reusable [binary encodings](Proofs/Encoding.lean)
+  and [asymptotic bounds](Proofs/Asymptotics.lean). It builds independently.
+- [`ComplexityTheory`](ComplexityTheory.lean) uses those foundations to study
+  [Boolean formulas](ComplexityTheory/Foundations), [machines](ComplexityTheory/Computability),
+  [complexity classes](ComplexityTheory/ComplexityClasses), and
+  [proof systems](ComplexityTheory/ProofComplexity).
+
+## Reuse a proof
+
+You can import just the definitions and lemmas you need. For example,
+`BitString.pair` combines two strings without storing their lengths separately.
+The library proves that the decoder always recovers both inputs.
 
 ```lean
-import ComplexityTheory.Foundations.FormulaEncoding
+import Proofs.Encoding
 
-open ComplexityTheory
+open Proofs
 
-example {φ ψ : BooleanFormula}
-    (h : BooleanFormulaCode.encode φ = BooleanFormulaCode.encode ψ) : φ = ψ :=
-  BooleanFormulaCode.encode_injective h
+example (x y : BitString) : BitString.unpair? (BitString.pair x y) = some (x, y) :=
+  BitString.unpair?_pair x y
 ```
 
-[Add the library to a Lean project](docs/index.md#use-in-your-project) ·
+[Add the package to your project](docs/index.md#use-in-your-project) ·
 [Browse the API](https://windsornguyen.github.io/proofs/api/)
 
-## Where to start
-
-- [Foundations](ComplexityTheory/Foundations) covers bit strings, formula
-  encodings, restrictions, and asymptotic bounds.
-- [Computability](ComplexityTheory/Computability) develops machine constructions
-  and polynomial-time computation certificates.
-- [Complexity classes](ComplexityTheory/ComplexityClasses) defines what it means
-  for a decider to run in polynomial time.
-- [Proof complexity](ComplexityTheory/ProofComplexity) covers proof systems,
-  verifiers, proof lengths, and simulations between systems.
-
-## Working in this repository
+## Build
 
 With [Lean and Elan](https://lean-lang.org/install/) installed, run these
 commands from the repository root.
@@ -51,6 +48,8 @@ lake build --wfail
 lake lint
 ```
 
-See [remote checks](docs/remote-checks.md) to work without a local Lean build.
+Use `lake build Proofs` to build just the shared library. You can also
+[run Lake over SSH](docs/remote-checks.md).
+
 [Questions and ideas](https://github.com/windsornguyen/proofs/discussions)
 and [contributions](CONTRIBUTING.md) are welcome.
