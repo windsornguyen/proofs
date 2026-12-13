@@ -1,5 +1,5 @@
 name = "proofs"
-version = "0.0.2"
+version = "0.0.3"
 description = "Lean formalizations across mathematics and theoretical computer science"
 keywords = ["math", "theoretical-computer-science", "formal-verification"]
 homepage = "https://github.com/windsornguyen/proofs"

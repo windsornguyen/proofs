@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.0.3](https://github.com/windsornguyen/proofs/compare/v0.0.2...v0.0.3) (2026-12-13)
+
+
+### Features
+
+* **computability:** bound output selection ([#45](https://github.com/windsornguyen/proofs/issues/45)) ([6e523eb](https://github.com/windsornguyen/proofs/commit/6e523eb03ed8a32ead89800fd3e6d5e880b4ade5))
+* **computability:** define conditional identity machine ([#39](https://github.com/windsornguyen/proofs/issues/39)) ([b290afe](https://github.com/windsornguyen/proofs/commit/b290afe524c5561f4c4b1cfe22438f1ff2582366))
+* **computability:** define conditional identity states ([#38](https://github.com/windsornguyen/proofs/issues/38)) ([4646eff](https://github.com/windsornguyen/proofs/commit/4646effc0c06bb6a075697554c06aa8a0333dec0))
+* **computability:** define input copy configurations ([#40](https://github.com/windsornguyen/proofs/issues/40)) ([5740916](https://github.com/windsornguyen/proofs/commit/57409163cda3b0034083d49ac6859049873887ec))
+* **computability:** lift source evaluations ([#43](https://github.com/windsornguyen/proofs/issues/43)) ([85a2302](https://github.com/windsornguyen/proofs/commit/85a2302539c34c019492ce85a06be9a68f55441d))
+* **computability:** prove input copy phase ([#41](https://github.com/windsornguyen/proofs/issues/41)) ([4e31cd4](https://github.com/windsornguyen/proofs/commit/4e31cd49a4ffff7d917f5929f4ff294d3b8ae529))
+* **computability:** prove output transitions ([#44](https://github.com/windsornguyen/proofs/issues/44)) ([a84f5b6](https://github.com/windsornguyen/proofs/commit/a84f5b6f32d924a7eec18bcb2c9f50cdf3e8f0cd))
+* **computability:** prove source step simulation ([#42](https://github.com/windsornguyen/proofs/issues/42)) ([4d74e73](https://github.com/windsornguyen/proofs/commit/4d74e736cba4062b95901ef76b1f9db9360c1ddd))
+* **computability:** transport polynomial-time certificates ([#33](https://github.com/windsornguyen/proofs/issues/33)) ([c694e25](https://github.com/windsornguyen/proofs/commit/c694e250d2172509c9ca5d93b24b974b044ba89a))
+* **encodings:** prove exact formula decoder soundness ([#35](https://github.com/windsornguyen/proofs/issues/35)) ([f59b73d](https://github.com/windsornguyen/proofs/commit/f59b73d47dadbce6d6912564ef8b13ff43824085))
+* **encodings:** prove prefix decoder soundness ([#34](https://github.com/windsornguyen/proofs/issues/34)) ([59c8f4f](https://github.com/windsornguyen/proofs/commit/59c8f4fd6bc46efc7716d6f533aa7d3d76671501))
+* **languages:** formalize canonical tautology language ([#31](https://github.com/windsornguyen/proofs/issues/31)) ([0e2abcd](https://github.com/windsornguyen/proofs/commit/0e2abcd153ded505da65344678c03a65ff4e8c96))
+
+
+### Documentation
+
+* **style:** adopt Mathlib naming conventions ([#58](https://github.com/windsornguyen/proofs/issues/58)) ([fe7af01](https://github.com/windsornguyen/proofs/commit/fe7af017340a2831bd25aa818491d5b9ef4cb8cd))
+
+
+### Refactors
+
+* organize Lean 4.36 collections by subject ([#86](https://github.com/windsornguyen/proofs/issues/86)) ([a1808c5](https://github.com/windsornguyen/proofs/commit/a1808c518bf84efcd9b330e2430701e751929243))
+
 ## [0.0.2](https://github.com/windsornguyen/ComplexityTheory/compare/v0.0.1...v0.0.2) (2026-08-02)
 
 
