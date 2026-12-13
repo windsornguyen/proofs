@@ -1,7 +1,8 @@
-ComplexityTheory
-================
+proofs
+======
 
-A formalization of computational complexity theory in Lean.
+Lean libraries for formal mathematics. ComplexityTheory formalizes computational
+complexity theory on top of Mathlib.
 
 Build
 -----
@@ -11,10 +12,39 @@ Build
    lake exe cache get
    lake build
 
+Remote checks with bsmr
+-----------------------
+
+To check the current sources without installing Lean locally, use a trusted
+x86-64 Linux SSH host with Bash, Python 3.11+, Git, curl, tar, zstd, a C
+toolchain and bsmr (tested with 0.0.22)::
+
+   scripts/remote-lean my-builder
+
+This sends the Lean sources, including uncommitted and unignored new modules,
+the Lake configuration, pins and the planner. Only run it on trusted changes.
+Each invocation starts a fresh checkout and daemon. It removes both on exit.
+The worker downloads the pinned Lean archive, verifies its SHA-256 and
+requests the imported Mathlib modules from the upstream cache.
+
+For repeated checks, opt into a private cache on that host::
+
+   PROOFS_REMOTE_CACHE=/home/me/.cache/proofs scripts/remote-lean my-builder
+
+The chosen directory retains the toolchain, dependencies and bsmr action
+results. The checkout is still temporary. Use a trusted directory on one
+host and allow several GiB per set of pins.
+
+This experiment asks Lean for source dependencies and generates one bsmr
+action per module. SSH selects the machine. Actions run locally on that
+machine using the pinned tools outside the action sandbox. It supports this
+package's current imports and options. Lake remains the reference for
+building, linting and documentation.
+
 Documentation
 -------------
 
-https://windsornguyen.github.io/ComplexityTheory/
+https://windsornguyen.github.io/proofs/
 
 License
 -------

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Check a worktree on a Linux build host without copying .git, .lake or credentials.
+set -euo pipefail
+if [[ $# != 1 || ! $1 =~ ^[a-zA-Z0-9][a-zA-Z0-9_.@-]*$ ]]; then
+    echo 'usage: scripts/remote-lean SSH_HOST' >&2
+    exit 2
+fi
+cd "$(dirname "$0")/.."
+# A cache directory is optional and lives on the worker. The default session
+# removes even the toolchain and compiled dependency cache after the check.
+cache=${PROOFS_REMOTE_CACHE:-}
+if [[ -n $cache && ! $cache =~ ^/[A-Za-z0-9/_.-]+$ ]]; then
+    echo 'PROOFS_REMOTE_CACHE must be an absolute Linux path without spaces' >&2
+    exit 2
+fi
+
+git ls-files -z --cached --others --exclude-standard -- \
+    'ComplexityTheory.lean' 'ComplexityTheory/*.lean' lean-toolchain \
+    lakefile.toml lake-manifest.json scripts/lean_bsmr.py |
+    COPYFILE_DISABLE=1 tar --no-xattrs -czf - --null -T - |
+    ssh -T -o BatchMode=yes "$1" "export PROOFS_REMOTE_CACHE='$cache';" '
+set -euo pipefail
+umask 077
+if (( $(ulimit -Sn) < 8192 )); then ulimit -Sn 8192; fi
+job=$(mktemp -d /tmp/proofs.XXXXXXXX)
+trap "rm -rf -- \"$job\"" EXIT
+mkdir "$job/src"
+cd "$job/src"
+tar -xzf -
+python3 scripts/lean_bsmr.py --worker
+'
